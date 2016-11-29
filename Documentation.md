@@ -54,9 +54,9 @@ GLFWwindow* SoulCreateWindow(int, float, float);
 **Requires:** None
 
 **Params:**
-- int **param1:** param1 desc
-- float **param2:** param2 desc
-- float **param2:** param2 desc
+- int **param1:** param1 Integer of the attached moniter. 0 is the default.
+- float **param2:** param2 A float [0,1.0f] describing the window width
+- float **param2:** param2 A float [0,1.0f] describing the window height
 
 **Effects:** Crestes a Window
 
@@ -175,7 +175,7 @@ int GetSetting(std::string, int);
 **Params:**
 - std::string **param1:** Setting to get
 
-- int **param2:** more info, desc
+- int **param2:** Default parameter to set if one is not found
 
 **Effects:** Gets specified setting if possible
 
@@ -265,9 +265,9 @@ Custom Types
 typedef enum RenderType {SPECTRAL, PATH};
 ```
 
-**SPECTRAL**: desc
+**SPECTRAL**: Path tracing with spectral colour output
 
-**PATH**: desc
+**PATH**: Path tracing
 
 <br/>
 
