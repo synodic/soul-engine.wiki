@@ -162,7 +162,7 @@ int GetSetting(std::string);
 
 **Effects:** Gets specified setting if possible
 
-**Returns:** int desc...
+**Returns:** The value related to the setting
 
 <br/>
 
@@ -179,7 +179,7 @@ int GetSetting(std::string, int);
 
 **Effects:** Gets specified setting if possible
 
-**Returns:** int desc...
+**Returns:** The value related to the setting
 
 <br/>
 
