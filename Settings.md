@@ -1,5 +1,5 @@
 ## Description
-A serializable hash table that can hold 8, 16, 32, and 64 bit integers, as well as floats and doubles.
+A serializable hash table with strings for keys that can hold 8, 16, 32, and 64 bit integers, as well as floats and doubles as values.
 
 ## Sample Usage
 
