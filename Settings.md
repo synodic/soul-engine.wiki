@@ -39,11 +39,15 @@ Results in a = 0.  Would result in a = 1 if "b.ini" did not have a value for "a"
 
 # Public Methods
 
+These specification detail how users of SoulEngine will utilize the Settings functionality.
+
+<br>
+
 ```C++
 template<typename T>
 T Get(const std::string & propertyName, T defaultValue)
 ```
-**Requires:** None
+**Requires:** Template parameter T must either be explicitly given or the type of defaultValue must exactly match the stored property.  For example if T is not specified and a float is stored under "a", then defaultValue must also be a float, and not a double.
 
 **Params:**
 - const std::string & **propertyName:** The property you are trying to retrieve
@@ -53,8 +57,27 @@ T Get(const std::string & propertyName, T defaultValue)
 
 **Returns:** If T is a [valid type](#description) and propertyName if it has already been set, returns the value associated with propertyName, and defaultValue otherwise.  
 
+<br>
+
+```C++
+template<typename T>
+bool Get(const std::string & propertyName, T defaultValue, T* propertyValue)
+```
+**Requires:** Template parameter T must either be explicitly given or the type of defaultValue must exactly match the stored property.  For example if T is not specified and a float is stored under "a", then defaultValue must also be a float, and not a double.
+
+**Params:**
+- const std::string & **propertyName:** The property you are trying to retrieve
+- T **defaultValue:** The value to return if propertyName hasn't been set already
+- T * **propertyValue** The pointer to store the value of the property in; if T is a [valid type](#description) and propertyName if it has already been set, returns the value associated with propertyName, and defaultValue otherwise.  
+
+**Effects:** Stores either the property's value or the default value in propertyValue, as described above.
+
+**Returns:** True if the property was retrieved, or false if defaultValue was assigned to the pointer.
+
 # Private Methods
+
+Please see the comments on private methods in [this header file](https://github.com/Behemyth/Soul-Engine/blob/master/Soul%20Engine/Source%20Files/Utility/Settings.h) for more information on private methods.  Note that these methods and associated classes are not truly private, rather they are wrapped in an internal namespace.  Nevertheless, they are only intended to be used in implementing the public methods, and are not intended for the direct use of developers using SoulEngine.
 
 
 <br> <br>
-Note that Settings::Write(const std::string &) and a few other functions will not work until the updated settings is merged from branch Settings to master.  Expected in early March 2017.
+Note that Settings::Write(const std::string &) and a few other functions will not work until the updated settings is merged from branch Settings to master.  The header file linked to above will be updated then as well.  Expected in early March 2017.
