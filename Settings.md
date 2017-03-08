@@ -19,8 +19,8 @@ A serializable hash table with strings for keys that can hold 8, 16, 32, and 64 
 
 Settings::Set("a", std::int8_t(0));
 std::int8_t a1 = Settings::Get("a", std::int8_t(1));
-Settings::Write("b.ini");
-Settings::Read("b.ini");
+Settings::Write<boost::archive::text_oarchive>("b.ini");
+Settings::Read<boost::archive::text_iarchive>("b.ini");
 std::int8_t a2 = Settings::Get("a", std::int8_t(1));
 ```
 Results in a1 = a2 = 0.
@@ -32,10 +32,10 @@ Assume "b.ini" already has "a" stored with the value 0.
 #include "Utility/Settings.h"
 #include <cstdint>
 
-Settings::Read("b.ini");
+Settings::Read<boost::archive::binary_iarchive>("b.ini");
 std::int8_t a = Settings::Get("a", std::int8_t(1));
 ```
-Results in a = 0.  Would result in a = 1 if "b.ini" did not have a value for "a" already stored.
+Results in a = 0.  Would result in a = 1 if "b.ini" did not have a value for "a" already stored.  This also assumes that "b.ini" was created by a boost::archive::binary_oarchive.
 
 # Public Methods
 
@@ -110,7 +110,7 @@ void Settings::Write()
 template<typename T>
 void Settings::Write(const std::string & _filename)
 ```
-**Requires:** Template parameter T must be a boost text, XML, or binary oarchive.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
+**Requires:** Template parameter T must be a boost text (portable), XML (portable), or binary (non-portable) oarchive.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
 
 **Params:**
 - const std::string & **_filename:** The name of the file to serialize the settings to.
@@ -125,7 +125,7 @@ void Settings::Write(const std::string & _filename)
 template<typename T>
 void Settings::Read(const std::string & _filename)
 ```
-**Requires:** Template parameter T must be a boost text, XML, or binary iarchive.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
+**Requires:** Template parameter T must be a boost text (portable), XML (portable), or binary (non-portable) iarchive.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
 
 **Params:**
 - const std::string & **_filename:** The name of the file to retrieve settings from.
@@ -137,7 +137,6 @@ void Settings::Read(const std::string & _filename)
 <br>
 
 ```C++
-template<typename T>
 void Settings::SetFilename(const std::string & _filename)
 ```
 **Requires:** None
