@@ -153,7 +153,3 @@ void Settings::SetFilename(const std::string & _filename)
 # Private Methods
 
 Please see the comments on private methods in [this header file](https://github.com/Behemyth/Soul-Engine/blob/master/Soul%20Engine/Source%20Files/Utility/Settings.h) for more information on private methods.  Note that these methods and associated classes are not truly private, rather they are wrapped in an internal namespace.  Nevertheless, they are only intended to be used in implementing the public methods, and are not intended for the direct use of developers using SoulEngine.
-
-
-<br> <br>
-Note that Settings::Write(const std::string &) and a few other functions will not work until the updated settings is merged from branch Settings to master.  The header file linked to above will be updated then as well.  Expected in early March 2017.
