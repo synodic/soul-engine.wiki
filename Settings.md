@@ -110,7 +110,7 @@ void Settings::Write()
 template<typename T>
 void Settings::Write(const std::string & _filename)
 ```
-**Requires:** Template parameter T must be a boost text (portable), XML (portable), or binary (non-portable) oarchive.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
+**Requires:** Template parameter T must be a boost text (portable), XML (portable), binary (non-portable) oarchive, or not specified.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
 
 **Params:**
 - const std::string & **_filename:** The name of the file to serialize the settings to.
@@ -125,7 +125,7 @@ void Settings::Write(const std::string & _filename)
 template<typename T>
 void Settings::Read(const std::string & _filename)
 ```
-**Requires:** Template parameter T must be a boost text (portable), XML (portable), or binary (non-portable) iarchive.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
+**Requires:** Template parameter T must be a boost text (portable), XML (portable), binary (non-portable) iarchive, or not specified.  Wide character archives are not supported.  See [boost documentation](http://www.boost.org/doc/libs/1_39_0/libs/serialization/doc/archives.html#archive_models) for more information.
 
 **Params:**
 - const std::string & **_filename:** The name of the file to retrieve settings from.
