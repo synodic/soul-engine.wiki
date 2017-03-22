@@ -72,9 +72,9 @@ bool Settings::Get(const std::string & propertyName, T defaultValue, T* property
 - T **defaultValue:** The value to return if propertyName hasn't been set already
 - T * **propertyValue** The pointer to store the value of the property in; if T is a [valid type](#description) and propertyName if it has already been set, returns the value associated with propertyName, and defaultValue otherwise.  
 
-**Effects:** Stores either the property's value or the default value in propertyValue, as described above.
+**Effects:** Stores either the property's value or the default value in propertyValue, as described above. In addition, the default value is stored if it is not found.
 
-**Returns:** True if T is a [valid type](#description) and the property was retrieved, or false if defaultValue was assigned to the pointer.
+**Returns:** True if T is a [valid type](#description) and the property was retrieved, or false if defaultValue was assigned to the pointer and the default value stored.
 
 <br>
 
