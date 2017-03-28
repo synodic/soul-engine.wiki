@@ -8,10 +8,11 @@ If background color support is added to github, may wwant to use below:
 
 Soul Engine Documentation
 =====
-###Please Note this is a work in progress
+### Please Note this is a work in progress
 
 <br/>
-##Table of Contents
+
+## Table of Contents
 1. [Method Calls](#method-calls)
 
 2. [Custom Types](#custom-types)
