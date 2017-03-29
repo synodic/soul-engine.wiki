@@ -5,6 +5,8 @@
 
 3. [Public Methods](#public-methods)
 
+     1. [Fiber Priorities](#fiberpriorities)
+
 4. [Enumeration Types](#enumeration-types)
 
 # Description
@@ -18,6 +20,15 @@ A lightweight fiber implementation used to efficiently execute many tasks in par
 ```
 
 # Public Methods 
+
+```C++
+void InitPointers();
+```
+- **effects**: Initializes all fiber_specific_ptrs if they haven't been initialized.
+
+<br>
+
+## FiberPriorities
 
 # Enumeration Types
 
