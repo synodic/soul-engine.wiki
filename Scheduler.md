@@ -28,6 +28,57 @@ void InitPointers();
 
 <br>
 
+```C++
+void Init();
+```
+**Effects**: Initialize the multithreaded scheduler.
+
+<br>
+
+```C++
+void Terminate();
+```
+**Effects**: Terminate the multithreaded scheduler.
+
+<br>
+
+```C++
+template<typename Fn,
+		typename ... Args>
+		void AddTask(FiberPolicy policy, FiberPriority priority, bool runsOnMain, Fn && fn, Args && ... args);
+```
+**Params:**
+- FiberPolicy **policy**: The fiber policy after running the segment.
+- FiberPriority **priority**: Fiber execution priority.
+- bool **runsOnMain**: Requirement that this function runs on the main thread.
+- Fn **fn**: Lambda function to be executed.
+- Args **...args**: Arguments to fn.
+
+**Effects:** Adds a task to the fiber scheduler to be executed concurrently.
+
+<br>
+
+```C++
+void Block();
+```
+**Effects**: Blocks the fiber until all tasks with the LAUNCH_IMMEDIATE policy have been executed.
+
+<br>
+
+```C++
+void Defer();
+```
+**Effects**: Yields the current fiber to the scheduler.
+
+<br>
+
+```C++
+bool Running();
+```
+**Returns**: Returns the running state of the scheduler. Useful for functions that want to run the lifespan of the engine.
+
+<br>
+
 ## FiberPriorities
 **Description:** Property class for the custom scheduler.
 
