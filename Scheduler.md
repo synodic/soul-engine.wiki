@@ -24,11 +24,55 @@ A lightweight fiber implementation used to efficiently execute many tasks in par
 ```C++
 void InitPointers();
 ```
-- **effects**: Initializes all fiber_specific_ptrs if they haven't been initialized.
+**Effects**: Initializes all fiber_specific_ptrs if they haven't been initialized.
 
 <br>
 
 ## FiberPriorities
+**Description:** Property class for the custom scheduler.
+
+**Notes:** Has public inheritance from boost::fibers::fiber_properties.
+
+<br>
+
+```C++
+FiberProperties(boost::fibers::context * context)
+```
+**Params:**
+ - boost::fibers::context* **context**: context to initialize superclass
+
+**Effects:** Creates a new FiberPriorities object.
+
+**Returns:** The new FiberPriorities object.
+
+<br>
+
+```C++
+int GetPriority() const;
+```
+
+**Returns:** The priority of the fiber.
+
+<br>
+
+```C++
+bool RunOnMain() const;
+```
+
+**Returns:** Whether or not the fiber should run on main.
+
+<br>
+
+```C++
+void SetPriority(int p, bool m);
+```
+**Params:**
+- int **p**: The new priority of the fiber.
+- bool **m**: Whether the fiber should now run on main
+
+**Effects:** Shares changes is one or both parameters do not match current values (via notify() ).
+
+<br>
 
 # Enumeration Types
 
