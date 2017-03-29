@@ -73,7 +73,7 @@ void Defer();
 <br>
 
 ```C++
-bool Running();
+bool Running() const;
 ```
 **Returns**: Returns the running state of the scheduler. Useful for functions that want to run the lifespan of the engine.
 
