@@ -20,3 +20,20 @@ A lightweight fiber implementation used to efficiently execute many tasks in par
 # Public Methods 
 
 # Enumeration Types
+
+```C++
+enum FiberPolicy { LAUNCH_IMMEDIATE, LAUNCH_CONTINUE };
+```
+- **LAUNCH_IMMEDIATE**: Run the fiber immediatly with no context switch.
+Use Case: You will execute 100 tasks and will wait till they complete.
+- **LAUNCH_CONTINUE**: Keep the current context and add the fiber to the queue.
+Use Case: You want to process other things while this function gets executed elsewhere.
+
+<br>
+
+```C++
+enum FiberPriority { FIBER_HIGH, FIBER_LOW };
+```
+- **FIBER_HIGH**: A high priority task.
+- **FIBER_LOW**: A comparatively low priority task.
+
