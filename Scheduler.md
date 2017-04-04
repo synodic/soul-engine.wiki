@@ -16,8 +16,51 @@ A lightweight fiber implementation used to efficiently execute many tasks in par
 
 ```C++
 #include "Multithreading/Scheduler.h"
+//More Dependencies depending on use case.  See below link.
 
+//setup the multithreader
+Scheduler::Init();
+
+//open the config file for the duration of the runtime
+Scheduler::AddTask(LAUNCH_IMMEDIATE, FIBER_HIGH, false, []() {
+	Settings::Read("config.ini",TEXT);
+});
+
+//extract all available GPU devices
+Scheduler::AddTask(LAUNCH_IMMEDIATE, FIBER_HIGH, false, []() {
+	GPUManager::ExtractDevices();
+});
+
+//set the error callback
+Scheduler::AddTask(LAUNCH_IMMEDIATE, FIBER_HIGH, true, []() {
+	glfwSetErrorCallback([](int error, const char* description) {
+		S_LOG_FATAL("GLFW Error occured, Error ID:", error, " Description:", description);
+	});
+});
+
+//Init glfw context for Window handling
+int didInit;
+Scheduler::AddTask(LAUNCH_IMMEDIATE, FIBER_HIGH, true, [&didInit]() {
+	didInit = glfwInit();
+});
+
+Scheduler::Block();
+
+//init main Window
+Scheduler::AddTask(LAUNCH_IMMEDIATE, FIBER_HIGH, false, []() {
+	WindowManager::Init(&running);
+});
+
+if (!didInit) {
+	S_LOG_FATAL("GLFW did not initialize");
+}
+
+Settings::Get("Engine.Engine_Refresh_Rate",60.0,&engineRefreshRate);
+
+Scheduler::Block();
 ```
+
+See [here](https://github.com/Behemyth/Soul-Engine/blob/master/Source%20Files/Engine%20Core/SoulCore.cpp) for more example usage.
 
 # Public Methods 
 
