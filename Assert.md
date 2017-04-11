@@ -11,7 +11,7 @@ A small custom namespace and methods to handle asserts. Calls will check for con
 
 Asserts are disabled by defining NDEBUG prior to including the assert header
 #Sample Usage
-
+```C++
     #include "Utility/assert.h"
 
     S_ASSERT_EQUALS(1,1);
