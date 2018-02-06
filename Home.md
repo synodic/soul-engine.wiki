@@ -4,12 +4,12 @@
 
 ## What Is Soul Engine?
 
-<span style="color:red">some **TODO.** text</span>
+**TODO**
 
 ## What Problem Does Soul Engine Solve?
 
-<span style="color:red">some **TODO.** text</span>
+**TODO**
 
 ## What Is Unique About Soul Engine?
 
-<span style="color:red">some **TODO.** text</span>
+**TODO**
