@@ -8,5 +8,9 @@
 [[How to Use]]
 
 # Features
+[[Architecture]]
+
+  * [[Main Loop]]
+
 [[Roadmap]]
 
