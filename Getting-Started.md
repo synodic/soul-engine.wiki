@@ -1,80 +1,39 @@
 ## Setting Up Your Development Environment
 
-To start development on Soul Engine, you first need to set up the environment you want to develop with.  While we are currently working on making Soul Engine a cross-platform CMAKE project, currently only [Visual Studio 2017](https://www.visualstudio.com/thank-you-downloading-visual-studio/?sku=Community&rel=15) is supported.
+To start development on Soul Engine, you first need to set up the environment you want to develop with.  While we have a CMake project defined, it is currently only tested with the Visual Studio 2015 compiler and all other environments are untested. 
 
-## Installing Dependencies
-In order to use Soul Engine you will have to download and install some dependencies.  Most of these dependencies will be automatically managed once the CMAKE project is completed, but currently all dependencies must be met manually.
+CUDA has specific compilers that it is compatible with. Make sure this dependency is met when choosing yours.
 
-### Source Dependencies
+### Manual Dependencies
+In order to use Soul Engine you will have to download and install some dependencies.  Most of these dependencies will be automatically managed when you configure the CMake project. The following need to be manually installed.
+
+* [CMake 1.11.0](https://cmake.org/download/) This is the build generator that Soul Engine utilizes. Version 1.11.0 is required to support Boost 1.66.
+* [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html) The boost libraries need to compiled for your system prior to configuring the CMake project. A simple way to complete this is by downloading the [binaries](https://sourceforge.net/projects/boost/files/boost-binaries/) for your compiler. Without modifying the CMakeLists.txt file, the Boost package needs to be placed under `.../Soul Engine/Libraries/boost`
+* [Vulkan SDK 1.0.68.0](https://vulkan.lunarg.com/sdk/home) To satisfy this dependency, a single download is needed as the SDK declares a system environment variable. Other platforms outside of Windows have not been tested.
+* [CUDA 9.1](https://developer.nvidia.com/cuda-downloads) You do not need a NVIDIA GPU to compile a CUDA program. Similar to Vulkan, a system definition is created, so no more work needs to be done.
+
+### Submodule Dependencies
+These dependencies are satisfied automatically.
+
 * [GLFW](https://github.com/glfw/glfw)
 * [GLM](https://github.com/g-truc/glm)
 * [stb_image.h](https://github.com/nothings/stb)
-* [GLEW](https://github.com/nigels-com/glew)
 * [tinyobjloader](https://github.com/syoyo/tinyobjloader)
+* [Boost DI](https://github.com/boost-experimental/di)
+* [GTest](https://github.com/google/googletest)
+* [Flatbuffers](https://github.com/google/flatbuffers)
+* [Units](https://github.com/nholthaus/units)
 
-#### To add these to the project
-1. Clone the repositories to your computer.
-1. To add these to your VS project, go to `Project -> PROJECT_NAME Properties... -> Configuration Properties -> C/C++ -> General -> Additional Include Directories` and add the cloned folders for each repository.
+#### General Installation - Windows
+1. Clone the Soul Engine repository to your computer.
+2. Install all dependancies
+3. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`. If compiling with the Visual Studio 2017 generator, the `v140` flag will need to be used.
+4. Build as usual
 
-### Boost
-* [Boost](https://github.com/boostorg/boost)
-     * [Windows Binaries - Visual Studio](https://sourceforge.net/projects/boost/files/boost-binaries/1.65.1/)
-     * [Building Boost](https://github.com/boostorg/boost/wiki/Getting-Started)
+#### General Installation - OSX
+*TODO*
 
-The Boost libraries consist of both a source and executable component.  The source component can be cloned from the 'Boost' link above.  The binaries for boost can be downloaded on Windows for the Microsoft Visual C++ (MSVC) compiler (i.e. Visual Studio's compiler).  Select the [MSVC 14.1 64-bit binaries](https://sourceforge.net/projects/boost/files/boost-binaries/1.65.1/boost_1_65_1-msvc-14.1-64.exe/download) (this corresponds to Visual Stiudio 2017).  The 32-bit binaries can also be downloaded but are not recommended, as this will require building a 32-bit project.
-
-Boost for other platforms can be built using the method detailed at the above link 'Building Boost'.
-
-#### To add boost to the project
-1. In your VS project, go to `Project -> PROJECT_NAME Properties... -> Configuration Properties -> C/C++ -> General -> Additional Include Directories` and add your `boost_1_65_1` folder.
-1. In Property Pages window, go to `Configuration Properties -> Linker -> General -> Additional Library Directories` and add your `boost_1_65_1/lib64-msvc-14.1` folder.
-    1. If you are building boost yourself, replace `boost_1_65_1/lib64-msvc-14.1` with the directory of the built boost library files.
-1. **If you're using the 64-bit binaries,** exit the Property Pages window and find the Soultion Platforms box in the toolbar.
-    1. If you have an x64 build target, select it.
-    1. Otherwise, click the arrow and select `Configuration Manager -> Active Solution Platform -> New` and create an x64 build.
-
-### Binary Dependencies
-* [CUDA 8.0](https://developer.nvidia.com/cuda-toolkit)
-* [OPEN CL](http://developer.amd.com/amd-accelerated-parallel-processing-app-sdk/)
-* [Vulkan](https://vulkan.lunarg.com/sdk/home)
-
-Download the installer for your operating system and install each of these.
-
-## Example Usage
-With the project set up, you can now begin developing using Soul Engine.  Take a look at the example below:
+#### General Installation - Linux
+*TODO*
 
 
-``` C++
-
-#include "SoulCore.h"
-
-int main()
-{
-	SoulInit();
-
-	EventManager::Listen("Input", "ESCAPE", [](keyState state) {
-		if (state == RELEASE) {
-			SoulSignalClose();
-		}
-	});
-
-	//create a Window
-	GLFWwindow* win=SoulCreateWindow(0, 0.95f, 0.95f);
-
-	Material* whiteGray = new Material();
-	whiteGray->diffuse = glm::vec4(1.0f, 0.3f, 0.3f, 1.0f);
-	whiteGray->emit = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
-
-	Scene* scene = new Scene();
-	AddObject(scene, glm::vec3(0, 0, 0), "Rebellion.obj", whiteGray);
-
-	SubmitScene(scene);
-
-	SoulRun();
-
-	return 0;
-}
-```
-
-## Documentation
-Check out the [wiki](https://github.com/Synodic-Software/Soul-Engine/wiki) for more documentation and examples of how to use Soul Engine!
