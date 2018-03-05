@@ -31,9 +31,9 @@ These dependencies are satisfied automatically.
 4. Build as usual
 
 #### General Installation - OSX
-*TODO*
+**TODO** - Contributions Welcome
 
 #### General Installation - Linux
-*TODO*
+**TODO** - Contributions Welcome
 
 
