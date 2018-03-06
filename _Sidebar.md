@@ -11,7 +11,7 @@
 [[Architecture]]
 
   * [[Main Loop]]
-  * [[Display]]
+  * [[Graphics]]
 
 [[Roadmap]]
 
