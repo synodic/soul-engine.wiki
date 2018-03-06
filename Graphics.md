@@ -1,1 +1,1 @@
-[[https://github.com/Synodic-Software/Soul-Engine/tree/master/Documentation/Graphics.png|alt=Graphics Architecture]]
+[[https://github.com/Synodic-Software/Soul-Engine/blob/master/Documentation/Graphics.png|alt=Soul Engine Graphics Architecture]]
