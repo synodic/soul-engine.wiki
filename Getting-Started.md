@@ -6,7 +6,7 @@ CUDA has specific compilers that it is compatible with. Make sure this dependenc
 
 ### Manual Dependencies
 In order to use Soul Engine you will have to download and install some dependencies.  Most of these dependencies will be automatically managed when you configure the CMake project. The following need to be manually installed.
-
+* [Git LFS](https://git-lfs.github.com/) Initialize this following the website instructions to enable LFS.
 * [CMake 3.11.0](https://cmake.org/download/) This is the build generator that Soul Engine utilizes. Version 1.11.0 is required to support Boost 1.66.
 * [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html) The boost libraries need to compiled for your system prior to configuring the CMake project. A simple way to complete this is by downloading the [binaries](https://sourceforge.net/projects/boost/files/boost-binaries/) for your compiler. Without modifying the CMakeLists.txt file, the Boost package needs to be placed under `.../Soul Engine/Libraries/boost`
 * [Vulkan SDK 1.0.68.0](https://vulkan.lunarg.com/sdk/home) To satisfy this dependency, a single download is needed as the SDK declares a system environment variable. Other platforms outside of Windows have not been tested.
