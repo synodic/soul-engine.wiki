@@ -6,6 +6,7 @@
 [[Contributing Guidelines]]
 
 [[How to Use]]
+
 [[#test MacOS help]]
 # Features
 [[Architecture]]
