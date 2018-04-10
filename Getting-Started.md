@@ -31,7 +31,7 @@ These dependencies are satisfied automatically.
 4. Build as usual
 
 #### General Installation - OSX
-**see MacOS help** 
+**see MacOS help**(https://github.com/Synodic-Software/Soul-Engine/wiki/%23test-MacOS-help)
 
 #### General Installation - Linux
 **TODO** - Contributions Welcome
