@@ -32,7 +32,22 @@ These dependencies are satisfied automatically.
 
 #### General Installation - OSX
 
-* [see MacOS help](https://github.com/Synodic-Software/Soul-Engine/wiki/%23test-MacOS-help)
+*## ...
+
+...
+
+## Library
+
+**biggest problem--boost**
+
+* [MacPorts](https://www.macports.org/install.php) This is a open-source community initiative that can help installing libraries, in this case, libraries that do not have a direct Mac version.
+* [boost](https://www.boost.org/doc/libs/1_50_0/doc/html/quickbook/install.html) Then follow the instructions here to set up the boost library(still testing)
+
+**other**
+
+## ...
+
+...
 
 #### General Installation - Linux
 **TODO** - Contributions Welcome
