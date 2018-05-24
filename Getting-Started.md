@@ -17,7 +17,6 @@ These dependencies are satisfied automatically.
 * [GLFW](https://github.com/glfw/glfw)
 * [GLM](https://github.com/g-truc/glm)
 * [stb_image.h](https://github.com/nothings/stb)
-* [tinyobjloader](https://github.com/syoyo/tinyobjloader)
 * [GTest](https://github.com/google/googletest)
 * [Flatbuffers](https://github.com/google/flatbuffers)
 * [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html)
