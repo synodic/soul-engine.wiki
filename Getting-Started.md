@@ -12,7 +12,7 @@ In order to use Soul Engine you will have to download and install some dependenc
 * [CUDA 10 (not yet available)](https://developer.nvidia.com/cuda-downloads) You do not need a NVIDIA GPU to compile a CUDA program. Similar to Vulkan, a system definition is created, so no more work needs to be done outside the download. However, you do not need to have this present if you will not be developing or using CUDA related modules.
 
 ### Other Dependencies
-These dependencies are satisfied automatically.
+These dependencies are satisfied automatically via Hunter, the current package manager as of 9/9/2018.
 
 * [GLFW](https://github.com/glfw/glfw)
 * [GLM](https://github.com/g-truc/glm)
