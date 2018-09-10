@@ -7,9 +7,9 @@ CUDA has specific compilers that it is compatible with. Make sure this dependenc
 ### Manual Dependencies
 In order to use Soul Engine you will have to download and install some dependencies.  Most of these dependencies will be automatically managed when you configure the CMake project. The following need to be manually installed.
 
-* [CMake 3.11.2](https://cmake.org/download/) This is the build generator that Soul Engine utilizes. Version 3.11.2 is required to support Boost 1.66.
-* [Vulkan SDK 1.1.73.0](https://vulkan.lunarg.com/sdk/home) To satisfy this dependency, a single download is needed as the SDK declares a system environment variable. Other platforms outside of Windows have not been tested.
-* [CUDA 9.2](https://developer.nvidia.com/cuda-downloads) You do not need a NVIDIA GPU to compile a CUDA program. Similar to Vulkan, a system definition is created, so no more work needs to be done.
+* [CMake 3.12.0+](https://cmake.org/download/) This is the build generator that Soul Engine utilizes. Version 3.11.2 is required to support Boost 1.66.
+* [Vulkan SDK 1.1.82.1](https://vulkan.lunarg.com/sdk/home) To satisfy this dependency, a single download is needed as the SDK declares a system environment variable. Other platforms outside of Windows have not been tested.
+* [CUDA 10](https://developer.nvidia.com/cuda-downloads) You do not need a NVIDIA GPU to compile a CUDA program. Similar to Vulkan, a system definition is created, so no more work needs to be done.
 
 ### Other Dependencies
 These dependencies are satisfied automatically.
@@ -22,10 +22,12 @@ These dependencies are satisfied automatically.
 * [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html)
 
 #### General Installation - Windows
-1. Clone the Soul Engine repository to your computer.
+1. Clone the Soul Engine and Soul Editor repository to your computer.
 2. Install all manual dependencies.
 3. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
-4. Build the library
+4. Do the same for `Soul Editor`.
+5. Build the Soul Engine library
+6. Build the Editor executable
 
 #### General Installation - OSX
 
