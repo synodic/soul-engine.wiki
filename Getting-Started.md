@@ -24,7 +24,7 @@ These dependencies are satisfied automatically via Hunter, the current package m
 #### General Installation - Windows
 1. Fork (make a copy) both the Soul Engine and Soul Editor Repositories 
 2. Clone the forked Soul Engine and Soul Editor repository to your computer.
-   For more information on Forking and Cloning Repositories: https://help.github.com/articles/cloning-a-repository/
+   - For more information on Forking and Cloning Repositories: https://help.github.com/articles/cloning-a-repository/
 3. Install all manual dependencies.
 4. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
 5. Do the same for `Soul Editor`.
