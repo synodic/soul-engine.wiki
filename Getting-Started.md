@@ -24,6 +24,7 @@ These dependencies are satisfied automatically via Hunter, the current package m
 #### General Installation - Windows
 1. Fork (make a copy) both the Soul Engine and Soul Editor Repositories 
 2. Clone the forked Soul Engine and Soul Editor repository to your computer.
+   - ****Ensure the names of the directory are exactly "Soul Engine" and "Soul Editor".**
    - For more information on Forking and Cloning Repositories:
      - [Cloning a repository](https://help.github.com/articles/cloning-a-repository/)
      - [Fork a repo](https://help.github.com/articles/fork-a-repo/)
