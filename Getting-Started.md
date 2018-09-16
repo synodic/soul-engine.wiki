@@ -22,12 +22,14 @@ These dependencies are satisfied automatically via Hunter, the current package m
 * [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html)
 
 #### General Installation - Windows
-1. Clone the Soul Engine and Soul Editor repository to your computer.
-2. Install all manual dependencies.
-3. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
-4. Do the same for `Soul Editor`.
-5. Build the Soul Engine library
-6. Build the Editor executable
+1. Fork (make a copy) both the Soul Engine and Soul Editor Repositories 
+2. Clone the forked Soul Engine and Soul Editor repository to your computer.
+   For more information on Forking and Cloning Repositories: https://help.github.com/articles/cloning-a-repository/
+3. Install all manual dependencies.
+4. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
+5. Do the same for `Soul Editor`.
+6. Build the Soul Engine library
+7. Build the Editor executable
 
 #### General Installation - OSX
 
