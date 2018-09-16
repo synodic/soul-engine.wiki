@@ -24,12 +24,36 @@ These dependencies are satisfied automatically via Hunter, the current package m
 #### General Installation - Windows
 1. Fork (make a copy) both the Soul Engine and Soul Editor Repositories 
 2. Clone the forked Soul Engine and Soul Editor repository to your computer.
-   - For more information on Forking and Cloning Repositories: https://help.github.com/articles/cloning-a-repository/
+   - For more information on Forking and Cloning Repositories:
+     - [Cloning a repository](https://help.github.com/articles/cloning-a-repository/)
+     - [Fork a repo](https://help.github.com/articles/fork-a-repo/)
 3. Install all manual dependencies.
-4. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
-5. Do the same for `Soul Editor`.
-6. Build the Soul Engine library
-7. Build the Editor executable
+   - [CMake 3.12.2](https://cmake.org/download/)
+   - [Vulkan SDK 1.1.82.1](https://vulkan.lunarg.com/sdk/home)
+   - [CUDA 10](https://developer.nvidia.com/cuda-downloads)
+4. Restart your computer
+5. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
+   1. Set the source code to C:/.../Soul-Engine.
+   2. Set Build location to  C:/.../Soul-Engine/Build (Manual add the "Build")
+   3. Then click generate.  
+
+      ![](https://i.imgur.com/lzUp29W.png)
+
+      Possible Errors:
+
+      ![Vulkan Error](https://i.imgur.com/MWZB1Zj.png)
+
+      If this error occurs go to control panel->System then click advance system settings. A new window should appear and 
+      in the "Advance Tab click "Environment Variables" and look for "VULKAN_SDK" under "System Variables.  
+
+      ![Error Correction GIF](https://i.imgur.com/NhLFhKT.gif)
+
+      If "VULKAN_SDK" is not under "System Variables re-install Vulkan and restart your computer. 
+      Then try again to generate the project.
+  
+6. Repeat for `Soul Editor`.
+7. Build the Soul Engine library
+8. Build the Editor executable
 
 #### General Installation - OSX
 
