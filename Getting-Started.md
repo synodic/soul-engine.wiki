@@ -35,8 +35,8 @@ These dependencies are satisfied automatically via Hunter, the current package m
    - [CUDA 10](https://developer.nvidia.com/cuda-downloads)
 3. Restart your computer
 4. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
-   1. Set the source code to C:/.../Soul-Engine.
-   2. Set Build location to  C:/.../Soul-Engine/Build (Manual add the "Build")
+   1. Set the source code to C:/.../Soul Engine.
+   2. Set Build location to  C:/.../Soul Engine/Build (Manual add the "Build")
    3. Then click generate.  
 
       [[Images/SoulEngineCmakeConfig.PNG|alt=Soul Engine Cmake Config]])
