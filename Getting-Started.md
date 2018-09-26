@@ -39,16 +39,16 @@ These dependencies are satisfied automatically via Hunter, the current package m
    2. Set Build location to  C:/.../Soul-Engine/Build (Manual add the "Build")
    3. Then click generate.  
 
-      ![](https://i.imgur.com/lzUp29W.png)
+      [[Images/SoulEngineCmakeConfig.PNG|alt=Soul Engine Cmake Config]])
 
       Possible Errors:
 
-      ![Vulkan Error](https://i.imgur.com/MWZB1Zj.png)
+      [[Images/VulkanError.PNG|alt=Possible Vulkan Error]]
 
       If this error occurs go to control panel->System then click advance system settings. A new window should appear and 
       in the "Advance Tab click "Environment Variables" and look for "VULKAN_SDK" under "System Variables.  
 
-      ![Error Correction GIF](https://i.imgur.com/NhLFhKT.gif)
+      [[Images/DebuggingGIF.gif|alt=GIF showing how to fix Error]]
 
       If "VULKAN_SDK" is not under "System Variables re-install Vulkan and restart your computer. 
       Then try again to generate the project.
