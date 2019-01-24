@@ -11,7 +11,7 @@ In order to use Soul Engine you will have to download and install some dependenc
 
 * [CMake 3.12.2](https://cmake.org/download/) This is the build generator that Soul Engine utilizes. Version 3.11.2 and above is required to support Boost 1.66.
 * [Vulkan SDK 1.1.97.0](https://vulkan.lunarg.com/sdk/home) To satisfy this dependency, a single download is needed as the SDK declares a system environment variable. Other platforms outside of Windows have not been tested.
-* [CUDA 10 (not yet available)](https://developer.nvidia.com/cuda-downloads) You do not need a NVIDIA GPU to compile a CUDA program. Similar to Vulkan, a system definition is created, so no more work needs to be done outside the download. However, you do not need to have this present if you will not be developing or using CUDA related modules.
+* [CUDA 10](https://developer.nvidia.com/cuda-downloads) You do not need a NVIDIA GPU to compile a CUDA program. Similar to Vulkan, a system definition is created, so no more work needs to be done outside the download. However, you do not need to have this present if you will not be developing or using CUDA related modules.
 
 ### Other Dependencies
 These dependencies are satisfied automatically via Hunter, the current package manager as of 9/9/2018.
