@@ -1,96 +1,136 @@
-## Setting Up Your Development Environment
+# Setting Up Your Development Environment
 
-To start development on Soul Engine, you first need to set up the environment you want to develop with.  While we have a CMake project defined, it is currently only tested with the Visual Studio 2017 compiler and all other environments are untested. 
+Welcome!
 
-CUDA has specific compilers that it is compatible with. Make sure this dependency is met when choosing yours.
+If you are developing an application that uses Soul Engine and you are not going to build the engine yourself, skip ahead to [Developing an Application *Without* Soul Engine](#developing-an-application-without-soul-engine)
 
-It is also necessary to fork both [Soul Engine](https://github.com/Synodic-Software/Soul-Engine) and [Soul Editor](https://github.com/Synodic-Software/Soul-Editor).  For the purposes of this wiki, assume that any reference to either repository refers to your forked version unless otherwise noted.
+## Compilers
+
+CUDA has specific compilers that it is compatible with. Make sure the compiler you choose is listed in CUDA's documentation.
+
+### *Windows*
+
+- It is ***highly*** suggested that you use [Visual Studio 2019](https://visualstudio.microsoft.com/downloads/).
+
+### *OSX*
+
+- **TODO** - Contributions Welcome
+
+### *Linux*
+
+- **TODO** - Contributions Welcome
+
+## Dependencies
+In order to use Soul Engine you will have to download and install some dependencies with the listed minimum versions.  See [General Installation Workflow ](#general-installation-Workflow) for your specific system instructions.
 
 ### Manual Dependencies
-In order to use Soul Engine you will have to download and install some dependencies with the listed minimal versions.  Most of these dependencies will be automatically managed when you configure the CMake project. The following need to be manually installed.
+Look for the following dependencies in your OS specific installation instructions:
 
-* [Python 3.7.0](https://www.python.org/downloads/release/python-370/) This is required for Conan, our package manager of choice.
-* [Conan 1.7.4](https://conan.io/downloads.html) Preferably install this version using `pip`
-* [CMake 3.12.2](https://cmake.org/download/) This is the current build generator that Soul Engine utilizes.
-* [Vulkan SDK 1.1.82.1](https://vulkan.lunarg.com/sdk/home) To satisfy this dependency, a single download is needed as the SDK declares a system environment variable.
-* [CUDA 10](https://developer.nvidia.com/cuda-downloads) You do not need a NVIDIA GPU to compile a CUDA program. Similar to Vulkan, a system definition is created, so no more work needs to be done outside the download.
+* [CMake 3.13.1](https://cmake.org/download/)
+* [Python 3.7.2](https://www.python.org/downloads/release/python-372/)
+* [Conan 1.13.2](https://conan.io/downloads.html)
+* [Vulkan SDK 1.1.97.0](https://vulkan.lunarg.com/sdk/home)
+* [CUDA 10.1](https://developer.nvidia.com/cuda-downloads)
 
-### Other Dependencies
-These dependencies are satisfied automatically via Conan.
+### Automatic Dependencies
+The following dependencies are satisfied automatically:
 
 * [GLFW](https://github.com/glfw/glfw)
 * [GLM](https://github.com/g-truc/glm)
 * [stb_image.h](https://github.com/nothings/stb)
-* [GTest](https://github.com/google/googletest)
-* [Flatbuffers](https://github.com/google/flatbuffers)
-* [Boost 1.68](http://www.boost.org/users/history/version_1_68_0.html)
-
-#### General Installation - Windows
-
-1. Install all manual, external dependencies
-
-1. Install Conan `python -m pip install conan==1.7.4` or alternatively grab an installer from [here](https://conan.io/downloads.html).
-
-1. Conan is a distributed package manager. Add an additional remote `bincrafters` `conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan`
-
-1. 
+* [Boost](https://www.boost.org/)
 
 
+# General Installation Workflow 
+
+You have three choices when using and developing Soul Engine.
+
+1. You can [just develop Soul Engine](#developing-just-soul-engine) and use the provided example application to execute it. 
+
+1. You can [develop an application alongside the engine](#developing-an-application-with-soul-engine).
+
+1. You can [just develop an application](#developing-an-application-without-soul-engine) without downloading the engine's source files.
+
+## Developing *Just* Soul Engine 
 
 
+### *Windows*
+
+1.  Install the project's dependencies.
+    * [CMake 3.13.1](https://cmake.org/download/) Download and install. This is only needed if not using the integrated CMake with Visual Studio 2019.
+    * [Python 3.7.2](https://www.python.org/downloads/release/python-372/) Download and install. Add Python to the system path via the installer option.
+    * [Conan 1.13.2](https://conan.io/downloads.html) Install via Python. `pip install conan`
+    * [Vulkan SDK 1.1.97.0](https://vulkan.lunarg.com/sdk/home) Download and install.
+    * [CUDA 10.1](https://developer.nvidia.com/cuda-downloads) Download and install.
+
+1. Run `Setup.py`
+
+1. You have two options to generate the project via CMake.
+    * Open the `C:\Projects\Soul Engine` directory in Visual Studio 2019 to use the integrated CMake functionality. 
+    * Generate the project with CMake. The location of the build can be found at `C:\Projects\Soul Engine\Build`.
+
+1. Build and run `Soul Info`.
+
+### *OSX*
+
+1. **TODO** - Contributions Welcome
 
 
-1. Clone the forked Soul Engine and Soul Editor repository to your computer.
-   - ****Ensure the names of the directory are exactly "Soul Engine" and "Soul Editor".**
-   - For more information on Forking and Cloning Repositories:
-     - [Cloning a repository](https://help.github.com/articles/cloning-a-repository/)
-     - [Fork a repository](https://help.github.com/articles/fork-a-repo/)
-2. Install all manual dependencies.
-   - [CMake 3.12.2](https://cmake.org/download/)
-   - [Vulkan SDK 1.1.82.1](https://vulkan.lunarg.com/sdk/home)
-   - [CUDA 10](https://developer.nvidia.com/cuda-downloads)
-3. Restart your computer
-4. Configure the CMake project. For example, you can open the CMake GUI and point it to the directory to build. The default build location is `.../Soul Engine/Build`.
-   1. Set the source code to C:/.../Soul-Engine.
-   2. Set Build location to  C:/.../Soul-Engine/Build (Manual add the "Build")
-   3. Then click generate.  
+### *Linux*
 
-      ![](https://i.imgur.com/lzUp29W.png)
+1. **TODO** - Contributions Welcome
 
-      Possible Errors:
+## Developing an Application *With* Soul Engine
 
-      ![Vulkan Error](https://i.imgur.com/MWZB1Zj.png)
-
-      If this error occurs go to control panel->System then click advance system settings. A new window should appear and 
-      in the "Advance Tab click "Environment Variables" and look for "VULKAN_SDK" under "System Variables.  
-
-      ![Error Correction GIF](https://i.imgur.com/NhLFhKT.gif)
-
-      If "VULKAN_SDK" is not under "System Variables re-install Vulkan and restart your computer. 
-      Then try again to generate the project.
-  
-5. Repeat for `Soul Editor`.
-6. Build the Soul Engine library
-7. Build the Editor executable
-
-#### General Installation - OSX
-
-**TODO** - Contributions Welcome
-
-#### General Installation - Linux
-
-1. Clone Soul Engine and Soul Editor to your computer.  These must be cloned into folders named "Soul Engine" and "Soul Editor" (space included), respectively.
-    - Note: Both folders must exist within the same parent directory.
-2. Install all manual dependencies, as well as GLFW, from your Linux distribution's repositories, or compile them manually.
-   - Example: the following is used to install dependencies for Arch Linux:
-     ```
-     # pacman -S cmake vulkan [vulkan-intel] [nvidia] [vulkan-radeon] vulkan headers- vulkan-validation-layers glfw [cuda]
-     ```
-3. Create and enter a subdirectory in "Soul Editor" for building (ex: `build/`)
-4. Run `cmake .. && make`
-
-#### Running an Application
-
-**TODO** - Contributions Welcome
+### *Windows*
 
 
+1.  Install the project's dependencies.
+    * [CMake 3.13.1](https://cmake.org/download/) Download and install. This is only needed if not using the integrated CMake with Visual Studio 2019.
+    * [Python 3.7.2](https://www.python.org/downloads/release/python-372/) Download and install. Add Python to the system path via the installer option.
+    * [Conan 1.13.2](https://conan.io/downloads.html) Install via Python. `pip install conan`
+    * [Vulkan SDK 1.1.97.0](https://vulkan.lunarg.com/sdk/home) Download and install.
+    * [CUDA 10.1](https://developer.nvidia.com/cuda-downloads) Download and install.
+
+1. Run `Setup.py`
+
+1. Clone or download an application. For example [Soul Editor](https://github.com/Synodic-Software/Soul-Editor).
+
+1. You have two options to generate the project via CMake.
+    * Open the `C:\Projects\Soul Editor` directory in Visual Studio 2019 to use the integrated CMake functionality. 
+    * Generate the application with CMake. The location of the build can be found at `C:\Projects\Soul Editor\Build`.
+
+1. Build and run `Soul Editor`.
+
+### *OSX*
+
+1. **TODO** - Contributions Welcome
+
+
+### *Linux*
+
+1. **TODO** - Contributions Welcome
+
+
+## Developing an Application *Without* Soul Engine
+
+### *Windows*
+
+1. **TODO: This Feature Is NOT Completed** - Contributions Welcome
+
+1. Clone or download an application. For example [Soul Editor](https://github.com/Synodic-Software/Soul-Editor).
+
+1. You have two options to generate the project via CMake.
+    * Open the `C:\Projects\Soul Editor` directory in Visual Studio 2019 to use the integrated CMake functionality. 
+    * Generate the application with CMake. The location of the build can be found at `C:\Projects\Soul Editor\Build`.
+
+1. Build and run `Soul Editor`.
+
+### *OSX*
+
+1. **TODO** - Contributions Welcome
+
+
+### *Linux*
+
+1. **TODO** - Contributions Welcome
