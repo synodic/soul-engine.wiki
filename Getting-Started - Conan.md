@@ -118,6 +118,11 @@ You have three choices when using and developing Soul Engine.
 
 1. **TODO: This Feature Is NOT Completed** - Contributions Welcome
 
+1.  Install the application's manual dependencies. The minimum requirements are listed here:
+    * [CMake 3.13.1](https://cmake.org/download/) Download and install. This is only needed if not using the integrated CMake with Visual Studio 2019.
+    * [Python 3.7.2](https://www.python.org/downloads/release/python-372/) Download and install. Add Python to the system path via the installer option.
+    * [Conan 1.13.2](https://conan.io/downloads.html) Install via Python. `pip install conan`
+
 1. Clone or download an application. For example [Soul Editor](https://github.com/Synodic-Software/Soul-Editor).
 
 1. You have two options to generate the project via CMake.
