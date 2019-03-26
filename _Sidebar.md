@@ -9,10 +9,6 @@
 
 
 # Features
-[[Architecture]]
-
-  * [[Main Loop]]
-  * [[Graphics]]
 
 [[Roadmap]]
 
