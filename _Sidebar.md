@@ -3,8 +3,6 @@
 
 [[Getting Started]]
 
-[[Contributing Guidelines]]
-
 [[How to Use]]
 
 
